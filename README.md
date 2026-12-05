@@ -57,6 +57,46 @@ Screenshots from sumo-gui at t = 30 min, 2× demand, seed 63 (base 280 s vs one-
 
 In the base network queues build on the side streets south of Diogo Botelho near Padre Luís Cabral and at the east edge of the view. With the one-way scheme the area flows.
 
+### Directional commuter demand (100 seeds per scenario)
+
+Instead of uniform random trips, traffic flows between zones (`demand/`):
+
+| Zone | Edges |
+|---|---|
+| **Porto** (east) | boundary entries/exits: Rua de Diogo Botelho, Rua das Condominhas, Rua do Ouro |
+| **Matosinhos** (north-west) | Avenida do Brasil (coast road) |
+| **Foz** (west) | 298 interior streets west of x = 1000 m (Passeio Alegre, Molhe, Gondarém, …) |
+
+Trips per hour before scaling. The 40/20/40 split is peak direction / reverse / local random background.
+
+| | Morning (westbound) | Evening (eastbound) |
+|---|---|---|
+| Porto → Foz | 960 | 480 |
+| Porto → Matosinhos | 480 | 240 |
+| Foz → Porto | 480 | 960 |
+| Matosinhos → Porto | 240 | 480 |
+| Local random background | 1,440 | 1,440 |
+
+At the full 3,600 trips/h the network is overloaded (mean trip 440–630 s), because directional trips cross the whole area: 2.6 km vs 1.6 km for random trips. Results use **×0.7 = 2,520 trips/h**, the same "busy, jams starting" level as the random 2× runs.
+
+| One-way minus base, per trip | Morning (Porto → Foz/Matosinhos) | Evening (back to Porto) |
+|---|---|---|
+| Duration, mean (95% CI) | −2.2 ± 6.4 s (−0.7%) | −2.6 ± 3.8 s (−0.9%) |
+| Duration, median | **+4.9 s** | +0.1 s |
+| One-way faster | **31/100** seeds | 49/100 seeds |
+| Waiting time | −4.9 ± 5.1 s (−12%), median +1.0 s | **−4.1 ± 3.0 s (−12%)**, better in 76/100 |
+| Route length | +31 m (+1.2%) | +24 m (+0.9%) |
+| Seeds with >20 teleports | base 4, one-way 1 | base 1, one-way 1 |
+
+With commuter-direction traffic the one-way scheme's advantage mostly disappears:
+
+- **Morning:** the scheme removes exactly the westbound direction most people need. A typical morning is ~5 s (1.7%) slower, and one-way loses 69/100 seeds. It only protects against rare severe base jams (worst seed 470 s vs 371 s).
+- **Evening:** the peak matches the one-way direction. Waiting drops 12% (better in 76/100 seeds), but the detour cancels it out, so trip times are unchanged.
+
+With random traffic the gain (−8%) came largely from removing cross-traffic conflicts on Diogo Botelho. When traffic mainly flows one way, those matter less and the lost direction costs more.
+
+Avenida da Boavista is cut off at the north edge of this network, so westbound commuters can only use Diogo Botelho, Condominhas or the riverside. In reality much of this traffic would use Boavista, so the morning cost is probably overstated.
+
 ### Normal and overloaded demand (first one-way version, 1 seed each)
 
 These runs used `oneway_50` (before the junction fixes) and haven't been repeated.
@@ -66,12 +106,15 @@ These runs used `oneway_50` (before the junction fixes) and haven't been repeate
 
 ### Conclusion
 
-The one-way scheme **costs ~2% at normal traffic but saves ~8% at busy traffic**, mainly by preventing gridlock: waiting time roughly halves. It doesn't eliminate jams: in some traffic patterns (17/100 seeds) the one-way network is slower.
+With random traffic, the one-way scheme **costs ~2% at normal traffic but saves ~8% at busy traffic**, mainly by preventing gridlock: waiting time roughly halves. It doesn't eliminate jams: in 17/100 seeds the one-way network is slower.
+
+With directional commuter traffic the benefit mostly disappears. Mornings toward Foz/Matosinhos are typically ~2% slower; evenings back to Porto have 12% less waiting but the same trip times. Whether the scheme pays off depends on how much of the real traffic is commuter flow versus local cross traffic.
 
 ## Caveats
 
 - Trips are generated on the one-way network, so no trip starts or ends on the removed direction. This slightly understates the cost of the scheme.
-- Random demand, not real counts. Speeds are capped at 50 km/h.
+- Random or assumed zone-to-zone demand, not real counts. Speeds are capped at 50 km/h.
+- Avenida da Boavista, the main Porto–Foz–Matosinhos road, is outside this network.
 - 1× and 3× results are from a single seed and the first one-way version.
 
 ## Layout
@@ -88,6 +131,8 @@ The one-way scheme **costs ~2% at normal traffic but saves ~8% at busy traffic**
   results/  results_x2/  results_x3/  stats per run (tripinfos/edgeData are gitignored)
   results_x2_seeds/                   100 seeds, base vs oneway_50
   results_x2_seeds_v2/                100 seeds, base vs oneway_geo (current)
+  demand/                             zones (make_taz.py -> taz.xml), OD matrices od_am/od_pm.xml, run_seed.sh
+  results_od/am_x0.7/, pm_x0.7/       100 seeds each, directional demand at x0.7
 docs/                       README images; plot_overview.py redraws overview.png
 ```
 
@@ -106,4 +151,8 @@ sh build_oneway_geo.sh
 
 # 100 seeds (from results_x2_seeds_v2/, 4 seeds in parallel); per-seed trips are regenerated from the seed
 seq 1 100 | xargs -P 4 -I{} sh run_seed.sh {}
+
+# directional demand (from demand/): zones, then 100 seeds per scenario at x0.7
+python make_taz.py
+for sc in am pm; do for s in $(seq 1 100); do echo "$sc $s 0.7"; done; done | xargs -P 4 -L 1 sh run_seed.sh
 ```

@@ -7,3 +7,6 @@ __pycache__/
 *.log
 # per-seed trips: regenerate with results_x2_seeds/run_seed.sh SEED
 **/results_x2_seeds*/trips_s*.xml
+# directional-demand trips: regenerate with demand/run_seed.sh SCENARIO SEED SCALE
+**/results_od/*/od_s*.xml
+**/results_od/*/bg_s*.xml

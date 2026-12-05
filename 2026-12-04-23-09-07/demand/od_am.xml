@@ -1,0 +1,10 @@
+<!-- Morning: Porto -> Foz/Matosinhos (westbound peak). Trips/h; plus 1440/h local random background (run_seed.sh). Total 3600/h = 2x demand. -->
+<!-- od2trips uses the interval id as the vehicle type -->
+<data>
+    <interval id="DEFAULT_VEHTYPE" begin="0" end="3600">
+        <tazRelation from="porto" to="foz" count="960"/>
+        <tazRelation from="porto" to="matosinhos" count="480"/>
+        <tazRelation from="foz" to="porto" count="480"/>
+        <tazRelation from="matosinhos" to="porto" count="240"/>
+    </interval>
+</data>
