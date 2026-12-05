@@ -35,7 +35,7 @@ if out.endswith(".mp4"):
     import imageio_ffmpeg
     w, h = frame(0).size
     w, h = w // 2 * 2, h // 2 * 2  # even size for H.264
-    writer = imageio_ffmpeg.write_frames(out, (w, h), fps=fps, quality=8, macro_block_size=1)
+    writer = imageio_ffmpeg.write_frames(out, (w, h), fps=fps, quality=None, macro_block_size=1, output_params=['-crf', '28', '-preset', 'slow'])  # constant quality; ~11 MB for 900 frames
     writer.send(None)
     for i in idx:
         writer.send(frame(i).crop((0, 0, w, h)).tobytes())
