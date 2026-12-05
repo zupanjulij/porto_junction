@@ -1,0 +1,16 @@
+<!-- one-way stretch of Rua de Diogo Botelho: centre lanes on the road axis instead of right-of-axis -->
+<edges>
+    <edge id="-1172317601" spreadType="center"/>
+    <edge id="-1172317602" spreadType="center"/>
+    <edge id="-1172317603#0" spreadType="center"/>
+    <edge id="-1172317603#1" spreadType="center"/>
+    <edge id="-1172317604#2" spreadType="center"/>
+    <edge id="-1172317604#4" spreadType="center"/>
+    <edge id="-1172317604#5" spreadType="center"/>
+    <edge id="-1172317605#1" spreadType="center"/>
+    <edge id="-484596306#0" spreadType="center"/>
+    <edge id="-484596306#1" spreadType="center"/>
+    <edge id="-484596306#6" spreadType="center"/>
+    <edge id="-484596306#8" spreadType="center"/>
+    <edge id="-734260451#1" spreadType="center"/>  <!-- one-way after removing 734260451#0 -->
+</edges>

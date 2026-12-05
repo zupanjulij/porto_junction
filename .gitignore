@@ -6,4 +6,4 @@ __pycache__/
 *edgeData.xml
 *.log
 # per-seed trips: regenerate with results_x2_seeds/run_seed.sh SEED
-**/results_x2_seeds/trips_s*.xml
+**/results_x2_seeds*/trips_s*.xml

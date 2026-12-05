@@ -1,0 +1,5 @@
+<!-- Fernao Lopes approach (OSM turn:lanes=left|right): right turn onto westbound Diogo Botelho no longer exists, so both lanes turn left -->
+<connections>
+    <connection from="36836083#0" to="-734260451#1" fromLane="0" toLane="0"/>
+    <connection from="36836083#0" to="-734260451#1" fromLane="1" toLane="1"/>
+</connections>
