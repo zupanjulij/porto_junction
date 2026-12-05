@@ -1,0 +1,9 @@
+.venv/
+.idea/
+__pycache__/
+# large outputs, regenerable from configs/scripts
+*tripinfos.xml
+*edgeData.xml
+*.log
+# per-seed trips: regenerate with results_x2_seeds/run_seed.sh SEED
+**/results_x2_seeds/trips_s*.xml
