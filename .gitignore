@@ -10,3 +10,4 @@ __pycache__/
 # directional-demand trips: regenerate with demand/run_seed.sh SCENARIO SEED SCALE
 **/results_od/*/od_s*.xml
 **/results_od/*/bg_s*.xml
+videos/
